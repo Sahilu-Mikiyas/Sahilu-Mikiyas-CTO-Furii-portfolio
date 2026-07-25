@@ -1,7 +1,86 @@
-const systems=[['MedCore','Hospital ERP',['AI','EMR','Billing','Pharmacy','Laboratory','Analytics'],'Clinical operations, patient journeys, insurance, inventory and executive reporting in one controlled operating layer.'],['EduCore','University & School OS',['Admissions','LMS','Finance','Parents','Exams','AI Insights'],'A full academic command center connecting learning, administration, payments, performance and communication.'],['PeopleCore','HR Platform',['Payroll','Recruitment','Attendance','Reviews','Self-Service'],'Human capital workflows designed for transparent hiring, compliant payroll and measurable performance.'],['PropCore','Property Management',['Leases','Tenants','Maintenance','Payments','Documents'],'A modern real-estate operations platform for assets, leases, service requests and finance teams.'],['ClientCore','Enterprise CRM',['Pipeline','Support','Automation','Revenue','Reports'],'Revenue operations, customer intelligence and service delivery unified for enterprise relationship teams.'],['FactoryCore','Manufacturing OS',['Inventory','MRP','Quality','Orders','IoT'],'Production planning, stock control, procurement and quality workflows built for operational visibility.'],['StayCore','Hotel Management',['Bookings','POS','Housekeeping','Guests','Finance'],'Guest experiences, room operations, restaurant billing and management reporting in a single platform.'],['ImpactCore','NGO Platform',['Programs','Donors','Field Data','M&E','Reports'],'Grant, beneficiary, field, donor and impact measurement systems for mission-critical organisations.'],['GovCore','Government Workflow',['Permits','Docs','Cases','Audit','Citizen Portal'],'Document intelligence, citizen services and accountable case management for public institutions.'],['BankCore','Financial Operations',['KYC','Ledger','Risk','Approvals','Dashboards'],'Secure digital workflows for compliance, approvals, internal controls and financial visibility.'],['RetailCore','Retail ERP',['POS','Stock','Branches','Loyalty','Analytics'],'Omnichannel inventory, sales, purchasing and customer intelligence for growing retail networks.'],['BuildCore','Construction ERP',['Projects','Procurement','Sites','Budgets','Safety'],'Project controls, contractor coordination, materials, site reporting and executive cost tracking.']];
-const mockup=name=>`<div class="mockup"><div class="topbar"><i></i><i></i><i></i></div><div class="screen"><div class="side"></div><div class="dash"><b>${name}</b><div class="chart"></div><div class="rows"><span></span><span></span><span></span></div></div></div></div>`;
-document.querySelector('#system-grid').innerHTML=systems.map(s=>`<article class="system-card">${mockup(s[0])}<div class="card-body"><p class="system-type">${s[1]}</p><h3>${s[0]}</h3><p>${s[3]}</p><div class="pills">${s[2].map(p=>`<span>${p}</span>`).join('')}</div></div></article>`).join('');
-document.querySelector('#flow').innerHTML=['Patient Arrives','Registration','Triage','Doctor','Lab','Pharmacy','Billing','Discharge'].map((w,i,a)=>`<div class="flow-step">${w}${i<a.length-1?' <span>→</span>':''}</div>`).join('');
-document.querySelector('#arch-list').innerHTML=['Frontend','API Gateway','Authentication','Domain Services','Event Queue','AI Service','Database','Analytics'].map((a,i)=>`<div><span>${String(i+1).padStart(2,'0')}</span>${a}</div>`).join('');
-document.querySelector('#ai-grid').innerHTML=[['Hospital','AI history summaries'],['School','Performance insights'],['HR','Recruitment assistant'],['Property','Lease assistant'],['Government','Document intelligence']].map(([a,b])=>`<div class="ai-card"><span>◇</span><h3>${a}</h3><p>${b}</p></div>`).join('');
-const nav=document.querySelector('.nav');const onScroll=()=>nav.classList.toggle('scrolled',scrollY>20);onScroll();addEventListener('scroll',onScroll,{passive:true});
+const services = [
+  ['Enterprise Software', 'Hospital, school, university, government, HR, CRM, manufacturing, retail, hotel, and NGO platforms.'],
+  ['SaaS Products', 'Subscription software designed around repeatable workflows, clean onboarding, and measurable value.'],
+  ['Internal Systems', 'Custom tools for operations, approvals, finance, reporting, inventory, people, and field teams.'],
+  ['AI Solutions', 'Assistants, workflow automation, document intelligence, predictive analytics, and knowledge systems.'],
+  ['Cloud Infrastructure', 'Deployment, monitoring, scaling, DevOps, security, backups, and disaster recovery.'],
+  ['Media & Production', 'Brand films, commercials, launch videos, motion graphics, photography, and corporate content.'],
+];
+
+const expertise = [
+  'Enterprise Architecture',
+  'Distributed Systems',
+  'AI Integration',
+  'Product Strategy',
+  'User Experience',
+  'Cloud Operations',
+  'Security & Permissions',
+  'Observability',
+];
+
+const systems = [
+  ['MedCore', 'Healthcare', ['EMR', 'Billing', 'Lab', 'Pharmacy', 'AI Summaries']],
+  ['EduCore', 'Education', ['Admissions', 'LMS', 'Finance', 'Exams', 'Parent Portal']],
+  ['PeopleCore', 'HR', ['Payroll', 'Recruitment', 'Attendance', 'Performance']],
+  ['EstateCore', 'Property', ['Leases', 'Tenants', 'Maintenance', 'Payments']],
+  ['RetailCore', 'Retail', ['POS', 'Inventory', 'Branches', 'Loyalty']],
+  ['FinanceCore', 'Finance', ['KYC', 'Approvals', 'Ledger', 'Risk']],
+  ['GovCore', 'Government', ['Permits', 'Cases', 'Audit', 'Citizen Portal']],
+  ['ImpactCore', 'NGO', ['Programs', 'Donors', 'Field Data', 'Reports']],
+  ['HospitalityCore', 'Hospitality', ['Bookings', 'POS', 'Rooms', 'Guests']],
+  ['FactoryCore', 'Manufacturing', ['MRP', 'Quality', 'Orders', 'Procurement']],
+];
+
+const mockup = (name) => `
+  <div class="mockup">
+    <div class="topbar"><i></i><i></i><i></i></div>
+    <div class="screen">
+      <div class="side"></div>
+      <div class="dash">
+        <b>${name}</b>
+        <div class="chart"></div>
+        <div class="rows"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+`;
+
+const renderServices = () => {
+  document.querySelector('#service-grid').innerHTML = services
+    .map(([title, copy], index) => `<article><span>0${index + 1}</span><h3>${title}</h3><p>${copy}</p></article>`)
+    .join('');
+};
+
+const renderExpertise = () => {
+  document.querySelector('#expertise-list').innerHTML = expertise
+    .map((item, index) => `<div><span>${String(index + 1).padStart(2, '0')}</span>${item}</div>`)
+    .join('');
+};
+
+const renderSystems = () => {
+  document.querySelector('#system-grid').innerHTML = systems
+    .map(([name, category, tags]) => `
+      <article class="system-card">
+        ${mockup(name)}
+        <div class="card-body">
+          <p class="system-type">${category}</p>
+          <h3>${name}</h3>
+          <p>A product family designed for problem definition, user workflows, AI capabilities, security, scale, and future roadmap.</p>
+          <div class="pills">${tags.map((tag) => `<span>${tag}</span>`).join('')}</div>
+        </div>
+      </article>
+    `)
+    .join('');
+};
+
+const enableScrollNavigation = () => {
+  const nav = document.querySelector('.nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 20);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+};
+
+renderServices();
+renderExpertise();
+renderSystems();
+enableScrollNavigation();
