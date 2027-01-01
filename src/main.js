@@ -336,7 +336,18 @@ const enableReveal = () => {
   els.forEach((el) => io.observe(el));
 };
 
+const enableHeroFilm = () => {
+  const v = document.querySelector('#hero-video');
+  if (!v) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+  if (calm) return;
+  v.src = matchMedia('(max-width: 760px)').matches ? '/assets/reel/hero-loop-mobile.mp4' : '/assets/reel/hero-loop.mp4';
+  v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+  v.play().catch(() => {});
+};
+
 renderFamilies();
+enableHeroFilm();
 renderProducts();
 renderClients();
 renderSoon();
