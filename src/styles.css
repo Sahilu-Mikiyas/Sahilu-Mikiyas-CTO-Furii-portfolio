@@ -219,7 +219,6 @@ footer .small { font: 400 12px var(--mono); color: var(--steel); font-style: nor
 .soon:nth-child(3n) .soon-art::before { animation-delay: 3s; }
 @keyframes sheen { 45%, 100% { transform: translateX(100%); } }
 .soon-f { position: absolute; right: -8%; bottom: -18%; width: 62%; fill: none; stroke: #2a2d33; stroke-width: 0.5; }
-.soon-icon { position: absolute; left: 28px; top: 50%; transform: translateY(-50%); width: 64px; height: 64px; fill: var(--silver); stroke: var(--silver); opacity: 0.92; filter: drop-shadow(0 8px 24px rgba(201, 204, 210, 0.18)); }
 .soon-tag { position: absolute; left: 20px; top: 18px; font: 500 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--black); background: var(--silver); border-radius: 999px; padding: 6px 11px; }
 .soon-niche { position: absolute; left: 20px; bottom: 16px; font: 400 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--steel); }
 .soon .product-body h3 { font-size: 22px; }
@@ -487,8 +486,8 @@ html { overflow-x: clip; }
 .st-shots img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; opacity: 0; transform: scale(1.04); transition: opacity 0.7s ease, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .st-shots img.on { opacity: 1; transform: none; }
 .st-sheen { position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.10) 50%, transparent 65%); transform: translateX(-100%); pointer-events: none; }
-.st-sheen.run { animation: sheen 1.1s ease-out; }
-@keyframes sheen { to { transform: translateX(100%); } }
+.st-sheen.run { animation: stSheen 1.1s ease-out; }
+@keyframes stSheen { to { transform: translateX(100%); } }
 .st-main:hover .try, .st-main:focus-visible .try { opacity: 1; transform: none; }
 @keyframes drift { 50% { transform: translateY(-8px) rotate(var(--r, 0deg)); } }
 
@@ -576,3 +575,91 @@ html { overflow-x: clip; }
   .chat-body p { opacity: 1; transform: none; }
   .spark { display: none; }
 }
+
+/* coming soon: motto posters with animated line art */
+.soon-art .art { position: absolute; inset: 6% 4% 4%; width: 92%; height: 90%; overflow: visible; }
+.art .ln { fill: none; stroke: #8a8e95; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.art .hi { stroke: var(--silver); }
+.art .thin2 { stroke: #2c2f35; stroke-width: 1.2; }
+.art .fillpaper { fill: var(--paper); }
+.art .tx { font: 500 12px var(--sans); fill: var(--silver); }
+.art .tx.dark { fill: var(--black); }
+.art .tx.sm { font-size: 10px; fill: var(--steel); }
+.art .tx.big { font: 400 38px var(--serif); font-style: italic; fill: var(--paper); }
+.art .tx.eth { font: 600 10px 'Noto Serif Ethiopic', var(--sans); }
+.art g[class], .art .page, .art .glyph { transform-box: fill-box; transform-origin: center; }
+.soon-art .soon-niche { z-index: 1; }
+
+/* properties */
+.art .scan { fill: var(--silver); opacity: 0; filter: drop-shadow(0 0 6px var(--silver)); }
+.soon.anim .art .scan { animation: scan 4.8s ease-in-out infinite; }
+@keyframes scan { 0% { opacity: 0; transform: translateY(0); } 8% { opacity: 0.9; } 45% { opacity: 0.9; transform: translateY(120px); } 52%, 100% { opacity: 0; transform: translateY(120px); } }
+.art .check { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.soon.anim .art .check { animation: draw 4.8s ease infinite; }
+@keyframes draw { 0%, 45% { stroke-dashoffset: 1; } 60%, 92% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+.soon.anim .art .stamp { animation: stamp 4.8s cubic-bezier(0.3, 1.6, 0.5, 1) infinite; }
+@keyframes stamp { 0%, 42% { transform: scale(0.6); opacity: 0.2; } 52%, 92% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.6); opacity: 0.2; } }
+.soon.anim .art .tag { animation: tag 4.8s ease infinite; }
+@keyframes tag { 0%, 58% { transform: translateX(30px); opacity: 0; } 68%, 92% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+.soon.anim .art .pin { animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+.soon.anim .art .doc { animation: bob 3.2s ease-in-out -1s infinite; }
+
+/* lali */
+.art .page { fill: #1b1d21; stroke: var(--silver); stroke-width: 1.6; transform-origin: left center; }
+.soon.anim .art .page { animation: flip 4s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+@keyframes flip { 0%, 30% { transform: scaleX(1); } 60%, 100% { transform: scaleX(-1); } }
+.art .wave { fill: none; stroke: var(--silver); stroke-width: 1.6; stroke-linecap: round; opacity: 0; }
+.soon.anim .art .wave { animation: wave 2.4s ease-out infinite; }
+.soon.anim .art .w2 { animation-delay: 0.3s; } .soon.anim .art .w3 { animation-delay: 0.6s; }
+@keyframes wave { 0% { opacity: 0; } 30% { opacity: 0.9; } 100% { opacity: 0; } }
+.art .glyph { font: 400 22px var(--serif); fill: var(--silver); opacity: 0; }
+.art .g2, .art .g5 { font-family: 'Noto Serif Ethiopic', serif; font-size: 20px; }
+.soon.anim .art .glyph { animation: rise 5s ease-in-out infinite; }
+.soon.anim .art .g2 { animation-delay: 1s; } .soon.anim .art .g3 { animation-delay: 2s; } .soon.anim .art .g4 { animation-delay: 3s; } .soon.anim .art .g5 { animation-delay: 4s; }
+@keyframes rise { 0% { opacity: 0; transform: translateY(14px); } 25%, 60% { opacity: 0.95; } 100% { opacity: 0; transform: translateY(-20px); } }
+
+/* driving */
+.art .lane { fill: none; stroke: var(--silver); stroke-width: 3; stroke-dasharray: 12 14; }
+.soon.anim .art .lane { animation: lane 0.9s linear infinite; }
+@keyframes lane { to { stroke-dashoffset: 26; } }
+.art .ring { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.soon.anim .art .ring { animation: ring2 4s ease-in-out infinite; }
+@keyframes ring2 { 0% { stroke-dashoffset: 1; } 70%, 90% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
+.soon.anim .art .wheel { animation: steer 3.6s ease-in-out infinite; }
+@keyframes steer { 25% { transform: rotate(-16deg); } 75% { transform: rotate(14deg); } }
+
+/* ride */
+.art .route { fill: none; stroke: #5b5f66; stroke-width: 2; stroke-dasharray: 5 7; }
+.soon.anim .art .route { animation: lane 1.2s linear infinite reverse; }
+.art .bolt { fill: var(--black); }
+.art .car { filter: drop-shadow(0 0 8px rgba(244, 244, 242, 0.7)); }
+
+/* school */
+.art .bar { fill: var(--silver); transform-box: fill-box; transform-origin: left center; }
+.art .b2, .art .b4 { fill: #8a8e95; }
+.soon.anim .art .bar { animation: fill 5s ease infinite; }
+.soon.anim .art .b2 { animation-delay: 0.25s; } .soon.anim .art .b3 { animation-delay: 0.5s; } .soon.anim .art .b4 { animation-delay: 0.75s; }
+@keyframes fill { 0% { transform: scaleX(0); } 20%, 88% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.art .cal-top { fill: var(--silver); }
+.soon.anim .art .bubble { animation: pop 5s cubic-bezier(0.3, 1.6, 0.5, 1) infinite; }
+@keyframes pop { 0%, 30% { transform: scale(0.4); opacity: 0; } 40%, 88% { transform: scale(1); opacity: 1; } 100% { transform: scale(0.9); opacity: 0; } }
+
+/* doctor */
+.art .ecg { fill: none; stroke: var(--paper); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0.35 1; stroke-dashoffset: 1.35; filter: drop-shadow(0 0 5px rgba(244, 244, 242, 0.7)); }
+.soon.anim .art .ecg { animation: ecg 2.2s linear infinite; }
+@keyframes ecg { to { stroke-dashoffset: 0; } }
+.art .pulse { fill: none; stroke: var(--silver); stroke-width: 1.2; opacity: 0; }
+.soon.anim .art .pulse { animation: ring 2.2s ease-out infinite; }
+.soon.anim .art .p2 { animation-delay: 1.1s; }
+
+/* poster text */
+.motto.sm { font-size: 26px; line-height: 1.05; margin: 10px 0 16px; color: var(--paper); }
+.mchips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.mchip { display: flex; flex-direction: column; gap: 2px; flex: 1 1 140px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 12px; background: #141518; transition: border-color 0.4s, background 0.4s; }
+.mchip b { font: 500 10px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--steel); }
+.mchip i { font-style: normal; font-size: 13.5px; line-height: 1.35; color: #b9bcc2; transition: opacity 0.3s, transform 0.3s; }
+.mchip i.swap { opacity: 0; transform: translateY(-4px); }
+.mchip.on { border-color: #4a4e55; background: #17181c; }
+.mchip.on b { color: var(--silver); } .mchip.on i { color: var(--paper); }
+@media (prefers-reduced-motion: reduce) { .art * { animation: none !important; } .art .check, .art .ring { stroke-dashoffset: 0; } .art .glyph, .art .wave { opacity: 0.8; } }
