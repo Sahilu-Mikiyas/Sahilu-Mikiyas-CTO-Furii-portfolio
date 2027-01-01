@@ -692,3 +692,17 @@ html { overflow-x: clip; }
 .td-card.lead { border-color: #4a4e55; }
 .td-card b { display: block; font-weight: 500; font-size: 18px; }
 .td-card span { font: 400 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--steel); }
+
+.hud-ride .hud, .hud-school .hud, .hud-doctor .hud { top: 38%; }
+.poster > img + .poster-top ~ .hud, .poster > img ~ .hud { background: rgba(10, 11, 13, 0.55); }
+
+footer .credits { max-width: 640px; margin: 10px auto 0; font-size: 11px; opacity: .6; line-height: 1.5; }
+footer .credits a { text-decoration: underline; }
+@media (max-width: 640px) {
+  .hud { top: 15%; left: 6%; right: 6%; padding: 12px 14px; font-size: 12px; }
+  .hud-ride .hud, .hud-school .hud, .hud-doctor .hud { top: 28%; }
+  .h-big { font-size: 34px; margin-bottom: 8px; } .h-big.sm2 { font-size: 28px; }
+  .h-checks li, .h-opts li { padding: 7px 10px; font-size: 12px; } .h-checks, .h-opts { gap: 5px; }
+  .h-marks { gap: 6px; } .h-read { font-size: 18px; margin-bottom: 10px; } .h-q p { font-size: 13px; } .h-q { margin-bottom: 8px; }
+  .poster-h { font-size: 28px; }
+}

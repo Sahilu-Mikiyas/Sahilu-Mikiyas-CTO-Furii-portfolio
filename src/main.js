@@ -210,12 +210,12 @@ const HUD = {
 };
 
 const soon = [
-  { name: 'Furii Ride', hud: 'ride', tint: '#1e3a5f', niche: 'Mobility', h: 'The quiet', h2: 'ride home.', copy: 'An electric ride-hailing app for Addis Ababa.' },
-  { name: 'Furii Properties marketplace', hud: 'properties', tint: '#4a3420', niche: 'Real estate', h: 'Every home,', h2: 'visited.', copy: 'Buyers can\'t trust what they see online. Every home here is site-visited, its documents checked and its price confirmed in birr.' },
-  { name: 'Lali Kids', hud: 'lali', tint: '#3d2a55', niche: 'Children, 3 to 9', h: 'Stories they\'ll', h2: 'ask for again.', copy: 'Narrated storybooks and animated lessons for Ethiopian kids aged 3 to 9, in English and Amharic: a better habit than endless scrolling.' },
-  { name: 'Driving licence platform', hud: 'driving', tint: '#4a2424', niche: 'Education', h: 'Ready for', h2: 'test day.', copy: 'Training and test preparation for driving licence learners and the schools that teach them.' },
-  { name: 'FURII School OS', hud: 'school', tint: '#1f4034', niche: 'Education', h: 'Every mark,', h2: 'in one place.', copy: 'Marks, reports and parent updates live in notebooks and spreadsheets. School OS puts them in one place, on the Ethiopian calendar.' },
-  { name: 'Doctor platform', hud: 'doctor', tint: '#183f45', niche: 'Health', h: 'A doctor,', h2: 'closer to you.', copy: 'Connecting patients and doctors. More at launch.' },
+  { name: 'Furii Ride', hud: 'ride', shot: 'ride.jpg', tint: '#1e3a5f', niche: 'Mobility', h: 'The quiet', h2: 'ride home.', copy: 'An electric ride-hailing app for Addis Ababa.' },
+  { name: 'Furii Properties marketplace', hud: 'properties', shot: 'properties.jpg', tint: '#4a3420', niche: 'Real estate', h: 'Every home,', h2: 'visited.', copy: 'Buyers can\'t trust what they see online. Every home here is site-visited, its documents checked and its price confirmed in birr.' },
+  { name: 'Lali Kids', hud: 'lali', shot: 'lali.jpg', tint: '#3d2a55', niche: 'Children, 3 to 9', h: 'Stories they\'ll', h2: 'ask for again.', copy: 'Narrated storybooks and animated lessons for Ethiopian kids aged 3 to 9, in English and Amharic: a better habit than endless scrolling.' },
+  { name: 'Driving licence platform', hud: 'driving', shot: 'driving.jpg', tint: '#4a2424', niche: 'Education', h: 'Ready for', h2: 'test day.', copy: 'Training and test preparation for driving licence learners and the schools that teach them.' },
+  { name: 'FURII School OS', hud: 'school', shot: 'school.jpg', tint: '#1f4034', niche: 'Education', h: 'Every mark,', h2: 'in one place.', copy: 'Marks, reports and parent updates live in notebooks and spreadsheets. School OS puts them in one place, on the Ethiopian calendar.' },
+  { name: 'Doctor platform', hud: 'doctor', shot: 'doctor.jpg', tint: '#183f45', niche: 'Health', h: 'A doctor,', h2: 'closer to you.', copy: 'Connecting patients and doctors. More at launch.' },
 ];
 
 const reel = [
@@ -588,7 +588,7 @@ const enableDecks = (calm) => {
 // Meet the team: overlapping faces (Bezawit, the deputy, largest and in front) that fan out on hover.
 // Add people here as their photos arrive; a missing photo shows a monogram.
 const team = [
-  { name: 'Bezawit', role: 'Deputy', lead: true },
+  { name: 'Bezawit', role: 'Co-founder & Deputy', lead: true },
   { name: 'Mikiyas Sahilu', role: 'Founder & CEO', img: '/assets/mikiyas.jpg' },
 ];
 const face = (t, cls = '') => t.img
@@ -601,7 +601,7 @@ const renderTeam = () => {
   const order = [...rest.slice(0, Math.ceil(rest.length / 2)), lead, ...rest.slice(Math.ceil(rest.length / 2))];
   const mid = order.indexOf(lead);
   btn.innerHTML = `<span class="faces" style="--n:${order.length}">${order.map((t, i) => face(t, t.lead ? ' big' : '').replace('class="face', `style="--o:${i - mid};--p:${i}" class="face`)).join('')}</span>
-    <span class="tb-text"><b>Meet the team</b><i>${esc(lead.name)} and the people behind Furii</i></span><span class="tb-go">→</span>`;
+    <span class="tb-text"><b>Meet the team</b><i>${esc(lead.name)}, our co-founder, and the people behind Furii</i></span><span class="tb-go">→</span>`;
   const dlg = document.createElement('dialog');
   dlg.className = 'team-dlg';
   dlg.innerHTML = `<div class="td"><button class="pv-close" aria-label="Close">×</button><p class="label">The team</p><h3>The people <em>behind Furii.</em></h3>
