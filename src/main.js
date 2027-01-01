@@ -7,7 +7,7 @@ const families = [
     line: 'Platforms we own, and systems we build for the way a company actually runs.',
     groups: [
       {
-        title: 'SaaS products',
+        title: 'SaaS products', viz: 'saas',
         copy: 'Our own platforms, run on subscription, with roles, sign-in and Amharic and English throughout.',
         tags: ['Subscriptions', 'Multi-role dashboards', 'Payments in birr'],
         examples: [
@@ -23,22 +23,22 @@ const families = [
         ],
       },
       {
-        title: 'Enterprise systems',
+        title: 'Enterprise systems', viz: 'enterprise',
         copy: 'Operations, finance, HR and sales systems built around how an organisation really runs, with roles, approvals, audit trails and reporting.',
         tags: ['Role-based access', 'Approvals and audit', 'Reporting'],
       },
       {
-        title: 'Platforms and marketplaces',
+        title: 'Platforms and marketplaces', viz: 'platform',
         copy: 'Multi-sided platforms that connect buyers, sellers and operators, with verification, payments and a full back office.',
         tags: ['Marketplaces', 'Partner portals', 'Back offices'],
       },
       {
-        title: 'Mobile apps',
+        title: 'Mobile apps', viz: 'mobile',
         copy: 'Android apps for customers and field teams, including apps that read bank texts and log payments automatically.',
         tags: ['Android', 'SMS and notifications', 'Offline-ready'],
       },
       {
-        title: 'AI and automation',
+        title: 'AI and automation', viz: 'ai',
         copy: 'AI assistants built on the Claude API, Telegram bots and automatic follow-ups, so the routine work runs itself.',
         tags: ['AI assistants', 'Telegram bots', 'Workflow automation'],
       },
@@ -51,33 +51,65 @@ const families = [
     line: 'Films, ads and content that make a brand impossible to ignore.',
     groups: [
       {
-        title: 'High-end production',
+        title: 'High-end production', clip: 'high-end',
         copy: 'Brand films, commercials and launch videos: scripting, 4K shoots, editing, voice-over and sound design.',
         tags: ['Brand films', 'Commercials', 'Launch videos'],
       },
       {
-        title: 'Real estate',
+        title: 'Real estate', clip: 'real-estate',
         copy: 'Property films and agent content in Addis Ababa, and remote-directed shoots for agents abroad.',
         tags: ['Property films', 'Agent content', 'Listings'],
       },
       {
-        title: 'Advertising',
+        title: 'Advertising', clip: 'advertising',
         copy: 'Ad films and social creatives, plus Meta campaigns set up, paid in birr and tracked end to end.',
         tags: ['Ad creatives', 'Meta campaigns', 'English and Amharic copy'],
       },
       {
-        title: 'Digital marketing',
+        title: 'Digital marketing', clip: 'marketing',
         copy: 'Social content, carousels and posting plans, measured against the numbers that matter.',
         tags: ['Social media', 'Content plans', 'Carousels'],
       },
       {
-        title: 'Motion and animation',
+        title: 'Motion and animation', clip: 'motion',
         copy: 'Motion graphics, 2D and 3D animation, and explainers that make complex things simple.',
         tags: ['Motion graphics', '2D and 3D', 'Explainers'],
       },
     ],
   },
 ];
+
+
+// Small live interfaces for the software cards (drawn in HTML/CSS, animated by CSS).
+const VIZ = {
+  saas: `<div class="ui ui-saas">
+      <div class="ui-card big"><span>Revenue, this month</span><b data-count="271600">0</b><i>birr</i><div class="bars">${[38, 52, 44, 63, 58, 72, 80, 95].map((h, i) => `<em style="--h:${h}%;--d:${i * 0.12}s"></em>`).join('')}</div></div>
+      <div class="ui-col">
+        <div class="ui-row"><span>Abebe K.</span><u class="pill ok">Paid</u></div>
+        <div class="ui-row"><span>Hana T.</span><u class="pill warn">Due 3 days</u></div>
+        <div class="ui-row pop"><span>Dawit M.</span><u class="pill ok">Paid · telebirr</u></div>
+      </div></div>`,
+  enterprise: `<div class="ui ui-flow">
+      <div class="steps"><span>Request</span><span>Review</span><span>Approved</span><i class="runner"></i></div>
+      <div class="audit"><p>09:12 · Purchase request · 48,000 birr</p><p>09:40 · Reviewed by Finance</p><p>10:05 · Approved by the GM ✓</p></div></div>`,
+  platform: `<div class="ui ui-net"><svg viewBox="0 0 320 150" aria-hidden="true">
+      ${[[40, 30], [40, 75], [40, 120]].map(([x, y]) => `<path class="flow" d="M${x} ${y} C110 ${y} 120 75 160 75"/>`).join('')}
+      ${[[280, 30], [280, 75], [280, 120]].map(([x, y]) => `<path class="flow r" d="M160 75 C200 75 210 ${y} ${x} ${y}"/>`).join('')}
+      ${[[40, 30], [40, 75], [40, 120]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" class="dot"/>`).join('')}
+      ${[[280, 30], [280, 75], [280, 120]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" class="dot"/>`).join('')}
+      <circle cx="160" cy="75" r="18" class="hub"/><text x="160" y="80" text-anchor="middle">F</text>
+      <text x="40" y="146" text-anchor="middle" class="lbl">Buyers</text><text x="280" y="146" text-anchor="middle" class="lbl">Sellers</text></svg></div>`,
+  mobile: `<div class="ui ui-phone"><div class="phone-mini">
+      <div class="notif"><b>Bank</b><span>You received 1,000.00 ETB</span></div>
+      <div class="sheet"><p>What was that for?</p><div><u>Wedding</u><u>Car</u><u>Savings</u></div></div>
+      <div class="home"></div></div></div>`,
+  ai: `<div class="ui ui-chat">
+      <p class="me">Remind the 29 overdue members</p>
+      <p class="bot typing"><i></i><i></i><i></i></p>
+      <p class="bot reply">Done. 29 reminders go out at 6 pm, in each member's language.</p>
+      <p class="sys">Follow-up scheduled for Friday ✓</p></div>`,
+};
+const clipHTML = (c) => `<div class="clip-card"><video src="/assets/work/${c}.mp4" poster="/assets/work/${c}.jpg" muted loop playsinline preload="none"></video></div>`;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
@@ -283,7 +315,8 @@ const renderFamilies = () => {
         ${f.groups
           .map(
             (g) => `
-          <article class="group">
+          <article class="group${g.viz ? ' has-viz' : ''}${g.clip ? ' has-clip' : ''}">
+            ${g.viz ? `<div class="viz">${VIZ[g.viz]}</div>` : ''}${g.clip ? clipHTML(g.clip) : ''}
             <h4>${esc(g.title)}</h4>
             <p>${esc(g.copy)}</p>
             <div class="tags">${g.tags.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
@@ -310,10 +343,37 @@ const enableFilter = () => {
       buttons.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
       const want = b.dataset.filter;
       document.querySelectorAll('.family').forEach((el) => {
-        el.classList.toggle('hidden', want !== 'all' && el.dataset.family !== want);
+        const hide = want !== 'all' && el.dataset.family !== want;
+        el.classList.toggle('hidden', hide);
+        if (!hide) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
       });
     }),
   );
+};
+
+
+// Bring the work cards to life: clips play and counters run while in view.
+const enableLiveWork = () => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const count = (el) => {
+    const to = +el.dataset.count, t0 = performance.now();
+    const step = (t) => { const k = Math.min(1, (t - t0) / 1600); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const card = e.target;
+    const v = card.querySelector('video');
+    if (e.isIntersecting) {
+      card.classList.add('live');
+      if (v && !calm) v.play().catch(() => {});
+      card.querySelectorAll('[data-count]').forEach(count);
+    } else {
+      card.classList.remove('live');
+      if (v) v.pause();
+    }
+  }), { threshold: 0.45 });
+  document.querySelectorAll('.group.has-viz, .group.has-clip').forEach((g) => io.observe(g));
 };
 
 const enableNav = () => {
@@ -354,4 +414,5 @@ renderSoon();
 renderReel();
 enableFilter();
 enableNav();
+enableLiveWork();
 enableReveal();
