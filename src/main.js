@@ -232,6 +232,43 @@ const renderReel = () => {
   });
 };
 
+
+const clients = [
+  { name: 'Intisar', role: 'Realtor · Addis Ababa', note: 'Our newest agent: brand, graphics and monthly content', url: 'https://www.tiktok.com/@intisar_realtor', feature: true, gallery: ['intisar-merkato-1', 'intisar-merkato-2', 'intisar-bethel'] },
+  { name: 'Melissa Orta', role: 'Realtor · Lehigh Acres, Florida', url: 'https://www.tiktok.com/@melissaortarealtor', slug: 'melissa-orta', cls: 'b-tall' },
+  { name: 'Kelsie Blevins', role: 'Realtor · Hickory and Lake Norman, North Carolina', url: 'https://www.tiktok.com/@kelssie3', slug: 'kelsie-blevins', cls: 'b-wide' },
+  { name: 'Courtney Lata', role: 'Realtor · North Idaho', url: 'https://www.tiktok.com/@court_lata', slug: 'courtney-lata' },
+  { name: 'Home Flex Media', role: 'Real estate media · Dallas, Texas', url: 'https://www.tiktok.com/@homeflexmedia', slug: 'home-flex-media' },
+  { name: 'Lê Hiếu', role: 'Real estate broker · Ho Chi Minh City', url: 'https://www.tiktok.com/@lehieu.broker', slug: 'le-hieu' },
+  { name: 'Four Horsemen Media', role: 'Marketing agency · North Carolina', url: 'https://www.tiktok.com/@fourhorsemenmedia', slug: 'four-horsemen', logoOnly: true, cls: 'b-banner' },
+];
+
+const renderClients = () => {
+  const C = '/assets/clients/';
+  document.querySelector('#bento').innerHTML = clients
+    .map((c) => {
+      if (c.feature)
+        return `
+    <a class="b-card b-feature reveal" href="${c.url}" target="_blank" rel="noopener">
+      <div class="fan">${c.gallery.map((g, i) => `<img src="${C}${g}.jpg" alt="Graphic made for ${esc(c.name)}" loading="lazy" style="--i:${i}" />`).join('')}</div>
+      <div class="b-info"><span class="b-kicker">New agent</span><h3>${esc(c.name)}</h3><p>${esc(c.role)}</p><p class="b-note">${esc(c.note)}</p><span class="b-go">View on TikTok ↗</span></div>
+    </a>`;
+      if (c.logoOnly)
+        return `
+    <a class="b-card ${c.cls} reveal" href="${c.url}" target="_blank" rel="noopener">
+      <img class="b-logo" src="${C}${c.slug}-avatar.jpg" alt="${esc(c.name)} logo" loading="lazy" />
+      <div class="b-info"><h3>${esc(c.name)}</h3><p>${esc(c.role)}</p></div>
+      <span class="b-go">View on TikTok ↗</span>
+    </a>`;
+      return `
+    <a class="b-card ${c.cls || ''} reveal" href="${c.url}" target="_blank" rel="noopener">
+      <div class="b-shot"><img src="${C}${c.slug}-grid.jpg" alt="${esc(c.name)} on TikTok" loading="lazy" /></div>
+      <div class="b-info"><img class="b-avatar" src="${C}${c.slug}-avatar.jpg" alt="" loading="lazy" /><div><h3>${esc(c.name)}</h3><p>${esc(c.role)}</p></div><span class="b-go">↗</span></div>
+    </a>`;
+    })
+    .join('');
+};
+
 const renderFamilies = () => {
   document.querySelector('#families').innerHTML = families
     .map(
@@ -301,6 +338,7 @@ const enableReveal = () => {
 
 renderFamilies();
 renderProducts();
+renderClients();
 renderSoon();
 renderReel();
 enableFilter();
